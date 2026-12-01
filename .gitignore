@@ -16,3 +16,14 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# .NET / C#
+bin/
+obj/
+*.user
+.vs/
+*.suo
+*.userprefs
+TestResults/
+coverage/
+

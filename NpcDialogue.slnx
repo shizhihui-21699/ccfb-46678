@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/MysteryDemo/MysteryDemo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/NpcDialogue.Core/NpcDialogue.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NpcDialogue.Tests/NpcDialogue.Tests.csproj" />
+  </Folder>
+</Solution>

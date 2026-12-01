@@ -1,0 +1,186 @@
+{
+  "id": "fog-harbor-manor",
+  "title": "雾港庄园·雨夜遗嘱",
+  "premise": "暴雨封港的夜晚，雾港庄园主人沈伯安被发现死于反锁的书房内。你是受邀前来的侦探，需要在庄园众人之中查明真相。情报会随调查推进在 NPC 之间流转，而每个人都只知道自己此刻应当知道的事。",
+  "randomSeed": 20261202,
+  "facts": [
+    {
+      "id": "f-body",
+      "category": "现场",
+      "canonical": "沈伯安的尸体在反锁的书房里被发现，当夜暴雨，庄园与外界的交通中断。",
+      "tokens": ["反锁的书房", "书房反锁", "在书房里发现尸体"],
+      "gossipable": true
+    },
+    {
+      "id": "f-time",
+      "category": "尸检",
+      "canonical": "苏医生初步判断沈伯安的死亡时间在晚上九点半前后，误差约半小时。",
+      "tokens": ["九点半前后", "九点半左右", "死亡时间在九点半"],
+      "gossipable": true
+    },
+    {
+      "id": "f-poison",
+      "category": "尸检",
+      "canonical": "沈伯安死于乌头碱中毒，毒物被下在他每晚饮用的安神茶中，茶渣里检出乌头碱结晶。",
+      "tokens": ["乌头碱", "茶里下了毒", "安神茶有毒", "茶渣里检出"],
+      "gossipable": true
+    },
+    {
+      "id": "f-tea",
+      "category": "茶水",
+      "canonical": "当晚九点的安神茶是厨娘马小曼亲手炖煮并端进书房的，她九点零几分放下茶后离开。",
+      "tokens": ["安神茶是马小曼端", "马小曼端的安神茶", "茶是马小曼送", "马小曼亲手端", "马小曼亲手炖煮"],
+      "gossipable": true
+    },
+    {
+      "id": "f-will",
+      "category": "动机",
+      "canonical": "沈伯安上周修改了遗嘱，把大半财产捐给慈善基金会，女儿沈玉燕只能得到少量遗产。",
+      "tokens": ["修改了遗嘱", "改了遗嘱", "遗嘱留给慈善", "大半财产捐给"],
+      "gossipable": true
+    },
+    {
+      "id": "f-quarrel",
+      "category": "争执",
+      "canonical": "案发傍晚，沈玉燕为遗嘱的事与父亲激烈争吵、摔门而去，不到七点便回到自己房间，之后再没进过书房。",
+      "tokens": ["为遗嘱争吵", "激烈争吵", "摔门", "傍晚吵了一架"],
+      "gossipable": true
+    },
+    {
+      "id": "f-embezzle",
+      "category": "动机",
+      "canonical": "管家陈德海多年来挪用庄园公款填补儿子的赌债，沈伯安查账后已掌握证据，准备当面对质并报警。",
+      "tokens": ["挪用公款", "挪用庄园公款", "挪用了庄园", "贪污公款", "做假账", "亏空公款"],
+      "gossipable": true
+    },
+    {
+      "id": "f-letter",
+      "category": "线索",
+      "canonical": "书房暗格里藏着一封沈伯安未寄出的信，信中写明陈德海亏空公款的明细，并约他当晚九点半在书房对质。",
+      "tokens": ["未寄出的信", "对质信", "暗格里的信", "信中写明陈德海"],
+      "gossipable": true
+    },
+    {
+      "id": "f-key",
+      "category": "密室",
+      "canonical": "书房的备用钥匙平时挂在管家房的钥匙板上，陈德海是唯一长期取用它的人；案发后钥匙已被他取回。",
+      "tokens": ["备用钥匙", "管家房的钥匙板", "钥匙板上的"],
+      "gossipable": true
+    },
+    {
+      "id": "f-alibi-gate",
+      "category": "目击",
+      "canonical": "门房老周的登记与记忆显示：九点一刻陈德海撑伞去过书房廊下，九点半上下才回到门房附近。",
+      "tokens": ["九点一刻", "门房登记", "老周看见陈德海", "撑伞往书房"],
+      "gossipable": true
+    },
+    {
+      "id": "f-murder",
+      "category": "真相",
+      "canonical": "凶手是管家陈德海：他在安神茶里下入乌头碱毒杀沈伯安，又用备用钥匙布置出书房反锁的密室。",
+      "tokens": ["凶手是管家陈德海", "陈德海是凶手", "凶手是陈德海", "陈德海下的毒", "陈德海在茶里下毒", "是陈德海杀的", "陈德海用备用钥匙"],
+      "gossipable": false
+    }
+  ],
+  "beats": [
+    {
+      "id": "b0-arrival",
+      "order": 0,
+      "title": "雨夜抵达",
+      "summary": "你冒雨抵达雾港庄园。沈伯安的尸体刚在反锁的书房被发现，众人聚在大厅，人心惶惶。",
+      "grants": [
+        { "npcId": "chen-dehai", "factId": "f-body", "disclosure": "open" },
+        { "npcId": "shen-yuyan", "factId": "f-body", "disclosure": "open" },
+        { "npcId": "doctor-su", "factId": "f-body", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-body", "disclosure": "open" },
+        { "npcId": "zhou-shouye", "factId": "f-body", "disclosure": "open" },
+
+        { "npcId": "chen-dehai", "factId": "f-tea", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-tea", "disclosure": "open" },
+
+        { "npcId": "shen-yuyan", "factId": "f-will", "disclosure": "open" },
+        { "npcId": "shen-yuyan", "factId": "f-quarrel", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-quarrel", "disclosure": "open" },
+
+        { "npcId": "zhou-shouye", "factId": "f-alibi-gate", "disclosure": "open" },
+
+        { "npcId": "chen-dehai", "factId": "f-will", "disclosure": "hidden" },
+        { "npcId": "chen-dehai", "factId": "f-embezzle", "disclosure": "hidden" },
+        { "npcId": "chen-dehai", "factId": "f-key", "disclosure": "hidden" },
+        { "npcId": "chen-dehai", "factId": "f-murder", "disclosure": "hidden" }
+      ],
+      "disclosureChanges": []
+    },
+    {
+      "id": "b1-autopsy",
+      "order": 1,
+      "title": "尸检与毒茶",
+      "summary": "苏医生当众通报初步尸检：死因为乌头碱中毒，死亡时间约九点半；毒在安神茶中。厨房与茶水成为调查焦点。",
+      "grants": [
+        { "npcId": "doctor-su", "factId": "f-time", "disclosure": "open" },
+        { "npcId": "doctor-su", "factId": "f-poison", "disclosure": "open" },
+        { "npcId": "shen-yuyan", "factId": "f-time", "disclosure": "open" },
+        { "npcId": "shen-yuyan", "factId": "f-poison", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-time", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-poison", "disclosure": "open" },
+        { "npcId": "zhou-shouye", "factId": "f-time", "disclosure": "open" },
+        { "npcId": "zhou-shouye", "factId": "f-poison", "disclosure": "open" },
+        { "npcId": "chen-dehai", "factId": "f-time", "disclosure": "open" },
+        { "npcId": "chen-dehai", "factId": "f-poison", "disclosure": "open" }
+      ],
+      "disclosureChanges": []
+    },
+    {
+      "id": "b2-letter",
+      "order": 2,
+      "title": "暗格来信",
+      "summary": "你与沈玉燕在书房暗格找到沈伯安未寄出的信：信中揭穿陈德海亏空公款，并约他当晚对质。动机浮出水面。",
+      "grants": [
+        { "npcId": "shen-yuyan", "factId": "f-letter", "disclosure": "open" },
+        { "npcId": "shen-yuyan", "factId": "f-embezzle", "disclosure": "open" }
+      ],
+      "disclosureChanges": []
+    },
+    {
+      "id": "b3-key",
+      "order": 3,
+      "title": "钥匙与密室",
+      "summary": "钥匙登记显示书房备用钥匙常年挂在管家房钥匙板上，陈德海是唯一长期取用者。反锁密室的手法有了着落。",
+      "grants": [
+        { "npcId": "shen-yuyan", "factId": "f-key", "disclosure": "open" },
+        { "npcId": "ma-xiaoman", "factId": "f-key", "disclosure": "open" }
+      ],
+      "disclosureChanges": []
+    },
+    {
+      "id": "b4-confrontation",
+      "order": 4,
+      "title": "当面对质",
+      "summary": "证据链闭合，你在客厅与陈德海当面对质。剧情在此刻解锁他的罪行，他可以选择坦白。",
+      "grants": [],
+      "disclosureChanges": [
+        { "npcId": "chen-dehai", "factId": "f-murder", "disclosure": "open" },
+        { "npcId": "chen-dehai", "factId": "f-embezzle", "disclosure": "open" },
+        { "npcId": "chen-dehai", "factId": "f-key", "disclosure": "open" }
+      ]
+    }
+  ],
+  "gossipEdges": [
+    { "from": "ma-xiaoman", "to": "chen-dehai", "chance": 0.55, "minDelayBeats": 0 },
+    { "from": "chen-dehai", "to": "ma-xiaoman", "chance": 0.2, "minDelayBeats": 1 },
+    { "from": "ma-xiaoman", "to": "doctor-su", "chance": 0.85, "minDelayBeats": 0 },
+    { "from": "doctor-su", "to": "ma-xiaoman", "chance": 0.8, "minDelayBeats": 0 },
+    { "from": "ma-xiaoman", "to": "shen-yuyan", "chance": 0.6, "minDelayBeats": 0 },
+    { "from": "shen-yuyan", "to": "ma-xiaoman", "chance": 0.35, "minDelayBeats": 0 },
+    { "from": "ma-xiaoman", "to": "zhou-shouye", "chance": 0.75, "minDelayBeats": 0 },
+    { "from": "zhou-shouye", "to": "ma-xiaoman", "chance": 0.7, "minDelayBeats": 0 },
+    { "from": "zhou-shouye", "to": "chen-dehai", "chance": 0.4, "minDelayBeats": 1 },
+    { "from": "chen-dehai", "to": "zhou-shouye", "chance": 0.15, "minDelayBeats": 1 },
+    { "from": "doctor-su", "to": "shen-yuyan", "chance": 0.5, "minDelayBeats": 0 },
+    { "from": "shen-yuyan", "to": "doctor-su", "chance": 0.3, "minDelayBeats": 0 },
+    { "from": "shen-yuyan", "to": "chen-dehai", "chance": 0.3, "minDelayBeats": 0 },
+    { "from": "chen-dehai", "to": "shen-yuyan", "chance": 0.15, "minDelayBeats": 2 },
+    { "from": "doctor-su", "to": "zhou-shouye", "chance": 0.45, "minDelayBeats": 0 },
+    { "from": "zhou-shouye", "to": "doctor-su", "chance": 0.5, "minDelayBeats": 0 }
+  ]
+}
